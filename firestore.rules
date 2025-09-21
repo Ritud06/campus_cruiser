@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /bus_locations/{busId} {
+      allow read: if true;
+      // TEMPORARY: Allow any authenticated user to write to get unblocked.
+      // This is for diagnostic purposes and should be secured later.
+      allow write: if request.auth.uid != null;
+    }
+    match /drivers/{driverId} {
+      allow read: if request.auth.uid != null;
+      allow write: if false; // Drivers cannot be written from the client
+    }
+  }
+}
